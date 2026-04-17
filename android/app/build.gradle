@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace "com.example.hh" 
+    compileSdkVersion 34
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.example.hh"
+        
+        // Use a fixed number here for now to avoid script errors
+        minSdkVersion flutter.minSdkVersion 
+        targetSdkVersion 34
+        
+        // These are now managed by the flutter {} block or the pubspec.yaml
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+// This block tells the plugin where your Flutter code is
+flutter {
+    source '../..'
+}
+
+dependencies {
+    // Standard Kotlin dependency
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.0"
+}
